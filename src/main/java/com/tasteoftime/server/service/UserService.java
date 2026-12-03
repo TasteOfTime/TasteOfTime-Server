@@ -5,6 +5,8 @@ import com.tasteoftime.server.repository.UserRepository;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 @Service
 public class UserService
 {
@@ -17,7 +19,7 @@ public class UserService
         this.passwordEncoder = new BCryptPasswordEncoder();
     }
 
-    public void Register (String userID, String password, String nickname)
+    public void Register(String userID, String password, String nickname)
     {
         if (userRepository.existsByUserID(userID))
         {
@@ -29,5 +31,24 @@ public class UserService
         User user = new User(userID, encodedPassword, nickname);
 
         userRepository.save(user);
+    }
+
+    public void Login(String userID, String password)
+    {
+        Optional<User> userOptional = userRepository.findByUserID(userID);
+
+        if (userOptional.isPresent())
+        {
+            User user = userOptional.get();
+
+            if (!passwordEncoder.matches(password, user.GetPassword()))
+            {
+                throw new IllegalArgumentException("비밀번호가 일치하지 않습니다.");
+            }
+        }
+        else
+        {
+            throw new IllegalArgumentException("존재하지 않는 아이디입니다.");
+        }
     }
 }

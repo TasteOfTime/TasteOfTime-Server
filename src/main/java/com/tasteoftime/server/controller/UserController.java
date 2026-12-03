@@ -23,6 +23,13 @@ public class UserController
         return "회원가입이 완료되었습니다.";
     }
 
+    @PostMapping("/login")
+    public String Login(@RequestBody LoginRequest request)
+    {
+        userService.Login(request.getUserID(), request.getPassword());
+        return "로그인이 완료되었습니다.";
+    }
+
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<String> HandleException(IllegalArgumentException e)
     {
