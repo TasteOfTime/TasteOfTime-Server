@@ -1,0 +1,31 @@
+package com.tasteoftime.server.controller;
+
+import com.tasteoftime.server.service.TimerService;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/timer")
+public class TimerController
+{
+    private final TimerService timerService;
+
+    public TimerController(TimerService timerService)
+    {
+        this.timerService = timerService;
+    }
+
+    @PostMapping("/save")
+    public ResponseEntity<String> SaveTimer(@RequestBody TimerRequest request)
+    {
+        timerService.SaveTimer(request.getUserID(), request.getType(), request.getDuration(), request.getStart(), request.getEnd());
+        return ResponseEntity.ok("타이머 저장 완료");
+    }
+
+    @GetMapping("/today/{userID}")
+    public ResponseEntity<Long> GetTodayTotalDuration(@PathVariable String userID)
+    {
+        Long duration = timerService.GetTodayTotalDuration(userID);
+        return ResponseEntity.ok(duration);
+    }
+}
