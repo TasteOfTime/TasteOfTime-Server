@@ -14,6 +14,7 @@ public interface TimerRepository extends JpaRepository<Timer, Long>
             WHERE t.userID = :userID
             AND t.start >= :startOfDay
             AND t.start < :nextDay
+            AND t.type <> 'Break'
             """)
 
     Long getTodayTotalDuration(String userID, LocalDateTime startOfDay, LocalDateTime nextDay);
