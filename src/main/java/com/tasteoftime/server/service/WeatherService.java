@@ -29,6 +29,32 @@ public class WeatherService
                 .queryParam("lang", "kr")
                 .build()).retrieve().body(WeatherResponse.class);
 
-        return new WeatherData(response.getWeather()[0].getMain(), response.getMain().getTemp());
+        return new WeatherData(setWeatherType(response.getWeather()[0].getMain()), Math.round(response.getMain().getTemp()));
+    }
+
+    private String setWeatherType(String weather)
+    {
+        switch (weather)
+        {
+            case "Drizzle":
+                return "Rain";
+
+            case "Mist":
+                return "Fog";
+
+            case "Smoke":
+            case "Dust":
+            case "Ash":
+                return "Sand";
+
+            case "Haze":
+                return "Clouds";
+
+            case "Tornado":
+                return "Squall";
+
+            default:
+                return weather;
+        }
     }
 }
