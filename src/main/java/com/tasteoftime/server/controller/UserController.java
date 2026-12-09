@@ -1,5 +1,7 @@
 package com.tasteoftime.server.controller;
 
+import com.tasteoftime.server.response.LoginRequest;
+import com.tasteoftime.server.response.RegisterRequest;
 import com.tasteoftime.server.service.UserService;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;

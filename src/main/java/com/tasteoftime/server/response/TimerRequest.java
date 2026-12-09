@@ -1,6 +1,4 @@
-package com.tasteoftime.server.controller;
-
-import org.springframework.cglib.core.Local;
+package com.tasteoftime.server.response;
 
 import java.time.LocalDateTime;
 

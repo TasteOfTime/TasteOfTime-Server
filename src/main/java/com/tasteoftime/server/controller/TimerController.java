@@ -1,5 +1,6 @@
 package com.tasteoftime.server.controller;
 
+import com.tasteoftime.server.response.TimerRequest;
 import com.tasteoftime.server.service.TimerService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

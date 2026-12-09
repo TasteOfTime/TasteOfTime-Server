@@ -1,9 +1,10 @@
-package com.tasteoftime.server.controller;
+package com.tasteoftime.server.response;
 
-public class LoginRequest
+public class RegisterRequest
 {
     private String userID;
     private String password;
+    private String nickname;
 
     public String getUserID()
     {
@@ -15,6 +16,11 @@ public class LoginRequest
         return password;
     }
 
+    public String getNickname()
+    {
+        return nickname;
+    }
+
     public void setUserID(String userID)
     {
         this.userID = userID;
@@ -23,5 +29,10 @@ public class LoginRequest
     public void setPassword(String password)
     {
         this.password = password;
+    }
+
+    public void setNickname(String nickname)
+    {
+        this.nickname = nickname;
     }
 }
