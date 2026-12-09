@@ -1,5 +1,6 @@
 package com.tasteoftime.server.controller;
 
+import com.tasteoftime.server.entity.WeatherData;
 import com.tasteoftime.server.response.weather.WeatherResponse;
 import com.tasteoftime.server.service.WeatherService;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -19,7 +20,7 @@ public class WeatherController
     }
 
     @GetMapping("/{city}")
-    public WeatherResponse getWeather(@PathVariable String city)
+    public WeatherData getWeather(@PathVariable String city)
     {
         return weatherService.getWeather(city);
     }
