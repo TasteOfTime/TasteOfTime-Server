@@ -16,17 +16,35 @@ public class User
     @Column(name = "nickname", length = 30)
     private String nickname;
 
+    @Column(name = "latitude")
+    private double latitude;
+
+    @Column(name = "longitude")
+    private double longitude;
+
     protected User() { }
 
-    public User(String userID, String password, String nickname)
+    public User(String userID, String password, String nickname, double latitude, double longitude)
     {
         this.userID = userID;
         this.password = password;
         this.nickname = nickname;
+        this.latitude = latitude;
+        this.longitude = longitude;
     }
 
     public String GetPassword()
     {
         return password;
+    }
+
+    public double GetLatitude()
+    {
+        return latitude;
+    }
+
+    public double GetLongitude()
+    {
+        return longitude;
     }
 }

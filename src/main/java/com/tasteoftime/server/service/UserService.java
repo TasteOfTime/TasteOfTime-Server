@@ -19,7 +19,7 @@ public class UserService
         this.passwordEncoder = new BCryptPasswordEncoder();
     }
 
-    public void Register(String userID, String password, String nickname)
+    public void Register(String userID, String password, String nickname, double latitude, double longitude)
     {
         if (userRepository.existsByUserID(userID))
         {
@@ -28,7 +28,7 @@ public class UserService
 
         String encodedPassword = passwordEncoder.encode(password);
 
-        User user = new User(userID, encodedPassword, nickname);
+        User user = new User(userID, encodedPassword, nickname, latitude, longitude);
 
         userRepository.save(user);
     }

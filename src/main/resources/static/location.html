@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>Taste of Time 위치 확인</title>
+</head>
+<body>
+    <h2 id="status">현재 위치 확인 중...</h2>
+
+    <script>
+        const statusText = document.getElementById("status");
+
+        const token = new URLSearchParams(window.location.search).get("token");
+
+        if (!token)
+        {
+            statusText.textContent = "등록 토큰이 없습니다.";
+        }
+        else
+        {
+            navigator.geolocation.getCurrentPosition(
+                async (position) => {
+                    const locationData = { latitude: position.coords.latitude, longitude: position.coords.longitude };
+
+                    try
+                    {
+                        const response = await fetch(`/api/location/${encodeURIComponent(token)}`,
+                            {
+                                method: "POST",
+                                headers: {"Content-Type": "application/json"},
+                                body: JSON.stringify(locationData)
+                            });
+
+                        if (!response.ok)
+                        {
+                            throw new Error("위치 전송 실패");
+                        }
+
+                        statusText.textContent = "위치 전달 성공! 게임으로 돌아가세요.";
+                    }
+                    catch (error)
+                    {
+                        statusText.textContent = "위치 전송에 실패했습니다.";
+                    }
+                },
+                (error) => {
+                    statusText.textContent = "위치 정보를 가져오지 못했습니다: " + error.message;
+                },
+                {
+                    enableHighAccuracy: true,
+                    timeout: 15000,
+                    maximumAge: 0
+                }
+            );
+        }
+    </script>
+</body>
+</html>

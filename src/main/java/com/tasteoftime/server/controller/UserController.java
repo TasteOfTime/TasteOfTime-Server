@@ -21,7 +21,7 @@ public class UserController
     @PostMapping("/register")
     public String Register(@RequestBody RegisterRequest request)
     {
-        userService.Register(request.getUserID(), request.getPassword(), request.getNickname());
+        userService.Register(request.getUserID(), request.getPassword(), request.getNickname(), request.getLatitude(), request.getLongitude());
         return "회원가입이 완료되었습니다.";
     }
 

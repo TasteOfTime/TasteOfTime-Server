@@ -19,11 +19,12 @@ public class WeatherService
         this.restClient = RestClient.builder().baseUrl("https://api.openweathermap.org/data/2.5").build();
     }
 
-    public WeatherData getWeather(String city)
+    public WeatherData getWeather(double lat, double lon)
     {
         WeatherResponse response = restClient.get().uri(uriBuilder -> uriBuilder
                 .path("/weather")
-                .queryParam("q", city)
+                .queryParam("lat", lat)
+                .queryParam("lon", lon)
                 .queryParam("appid", apiKey)
                 .queryParam("units", "metric")
                 .queryParam("lang", "kr")

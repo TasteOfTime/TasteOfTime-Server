@@ -5,6 +5,8 @@ public class RegisterRequest
     private String userID;
     private String password;
     private String nickname;
+    private double latitude;
+    private double longitude;
 
     public String getUserID()
     {
@@ -19,6 +21,16 @@ public class RegisterRequest
     public String getNickname()
     {
         return nickname;
+    }
+
+    public double getLatitude()
+    {
+        return latitude;
+    }
+
+    public double getLongitude()
+    {
+        return longitude;
     }
 
     public void setUserID(String userID)
