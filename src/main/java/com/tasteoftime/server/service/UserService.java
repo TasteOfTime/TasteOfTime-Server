@@ -2,8 +2,10 @@ package com.tasteoftime.server.service;
 
 import com.tasteoftime.server.entity.User;
 import com.tasteoftime.server.repository.UserRepository;
+import com.tasteoftime.server.response.LoginResponse;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
 
@@ -13,7 +15,7 @@ public class UserService
     private final UserRepository userRepository;
     private final BCryptPasswordEncoder passwordEncoder;
 
-    public  UserService(UserRepository userRepository)
+    public UserService(UserRepository userRepository)
     {
         this.userRepository = userRepository;
         this.passwordEncoder = new BCryptPasswordEncoder();
@@ -33,22 +35,23 @@ public class UserService
         userRepository.save(user);
     }
 
-    public void Login(String userID, String password)
+    public LoginResponse Login(String userID, String password)
     {
-        Optional<User> userOptional = userRepository.findByUserID(userID);
+        User user = userRepository.findByUserID(userID).orElseThrow(() -> new IllegalArgumentException("로그인 정보가 일치하지 않습니다."));
 
-        if (userOptional.isPresent())
+        if (!passwordEncoder.matches(password, user.GetPassword()))
         {
-            User user = userOptional.get();
+            throw new IllegalArgumentException("로그인 정보가 일치하지 않습니다.");
+        }
 
-            if (!passwordEncoder.matches(password, user.GetPassword()))
-            {
-                throw new IllegalArgumentException("비밀번호가 일치하지 않습니다.");
-            }
-        }
-        else
-        {
-            throw new IllegalArgumentException("존재하지 않는 아이디입니다.");
-        }
+        return new LoginResponse(userID, user.GetNickname());
+    }
+
+    @Transactional
+    public void UpdateNickname(String userID, String nickname)
+    {
+        User user = userRepository.findByUserID(userID).orElseThrow(() -> new RuntimeException("유저를 찾을 수 없습니다."));
+
+        user.SetNickname(nickname);
     }
 }

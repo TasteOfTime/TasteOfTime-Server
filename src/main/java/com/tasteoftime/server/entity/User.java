@@ -38,6 +38,11 @@ public class User
         return password;
     }
 
+    public String GetNickname()
+    {
+        return nickname;
+    }
+
     public double GetLatitude()
     {
         return latitude;
@@ -46,5 +51,10 @@ public class User
     public double GetLongitude()
     {
         return longitude;
+    }
+
+    public void SetNickname(String nickname)
+    {
+        this.nickname = nickname;
     }
 }

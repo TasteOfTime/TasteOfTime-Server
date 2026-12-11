@@ -1,6 +1,8 @@
 package com.tasteoftime.server.controller;
 
+import com.tasteoftime.server.entity.User;
 import com.tasteoftime.server.response.LoginRequest;
+import com.tasteoftime.server.response.LoginResponse;
 import com.tasteoftime.server.response.RegisterRequest;
 import com.tasteoftime.server.service.UserService;
 import org.springframework.http.HttpStatus;
@@ -26,10 +28,17 @@ public class UserController
     }
 
     @PostMapping("/login")
-    public String Login(@RequestBody LoginRequest request)
+    public LoginResponse Login(@RequestBody LoginRequest request)
     {
-        userService.Login(request.getUserID(), request.getPassword());
-        return "로그인이 완료되었습니다.";
+        return userService.Login(request.getUserID(), request.getPassword());
+    }
+
+    @PutMapping("/{userID}")
+    public String UpdateNickname(@PathVariable String userID, @RequestParam String nickname)
+    {
+        userService.UpdateNickname(userID, nickname);
+
+        return "닉네임 수정 성공";
     }
 
     @ExceptionHandler(IllegalArgumentException.class)
