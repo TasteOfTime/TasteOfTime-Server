@@ -41,6 +41,14 @@ public class UserController
         return "닉네임 수정 성공";
     }
 
+    @PutMapping("/{userID}/location")
+    public String UpdateLocation(@PathVariable String userID, @RequestParam double latitude, @RequestParam double longitude)
+    {
+        userService.UpdateLocation(userID, latitude, longitude);
+
+        return "위치 수정 성공";
+    }
+
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<String> HandleException(IllegalArgumentException e)
     {

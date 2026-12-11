@@ -54,4 +54,13 @@ public class UserService
 
         user.SetNickname(nickname);
     }
+
+    @Transactional
+    public void UpdateLocation(String userID, double latitude, double longitude)
+    {
+        User user = userRepository.findByUserID(userID).orElseThrow(() -> new RuntimeException("유저를 찾을 수 없습니다."));
+
+        user.SetLatitude(latitude);
+        user.SetLongitude(longitude);
+    }
 }

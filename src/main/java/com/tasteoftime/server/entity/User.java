@@ -57,4 +57,14 @@ public class User
     {
         this.nickname = nickname;
     }
+
+    public void SetLatitude(double latitude)
+    {
+        this.latitude = latitude;
+    }
+
+    public void SetLongitude(double longitude)
+    {
+        this.longitude = longitude;
+    }
 }
