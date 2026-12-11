@@ -1,6 +1,7 @@
 package com.tasteoftime.server.controller;
 
 import com.tasteoftime.server.entity.User;
+import com.tasteoftime.server.response.AutoLoginRequest;
 import com.tasteoftime.server.response.LoginRequest;
 import com.tasteoftime.server.response.LoginResponse;
 import com.tasteoftime.server.response.RegisterRequest;
@@ -31,6 +32,12 @@ public class UserController
     public LoginResponse Login(@RequestBody LoginRequest request)
     {
         return userService.Login(request.getUserID(), request.getPassword());
+    }
+
+    @PostMapping("/auto-login")
+    public LoginResponse AutoLogin(@RequestBody AutoLoginRequest request)
+    {
+        return userService.AutoLogin(request.getToken());
     }
 
     @PutMapping("/{userID}")

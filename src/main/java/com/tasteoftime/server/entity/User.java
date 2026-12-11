@@ -33,6 +33,11 @@ public class User
         this.longitude = longitude;
     }
 
+    public String GetUserID()
+    {
+        return userID;
+    }
+
     public String GetPassword()
     {
         return password;

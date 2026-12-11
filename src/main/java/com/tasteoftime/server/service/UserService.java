@@ -6,19 +6,20 @@ import com.tasteoftime.server.response.LoginResponse;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.Optional;
+import com.tasteoftime.server.service.JwtTokenProvider;
 
 @Service
 public class UserService
 {
     private final UserRepository userRepository;
     private final BCryptPasswordEncoder passwordEncoder;
+    private final JwtTokenProvider jwtTokenProvider;
 
-    public UserService(UserRepository userRepository)
+    public UserService(UserRepository userRepository, JwtTokenProvider jwtTokenProvider)
     {
         this.userRepository = userRepository;
         this.passwordEncoder = new BCryptPasswordEncoder();
+        this.jwtTokenProvider = jwtTokenProvider;
     }
 
     public void Register(String userID, String password, String nickname, double latitude, double longitude)
@@ -44,7 +45,25 @@ public class UserService
             throw new IllegalArgumentException("로그인 정보가 일치하지 않습니다.");
         }
 
-        return new LoginResponse(userID, user.GetNickname());
+        String token = jwtTokenProvider.GenerateToken(userID);
+
+        return new LoginResponse(userID, user.GetNickname(), token);
+    }
+
+    public LoginResponse AutoLogin(String token)
+    {
+        try
+        {
+            String userID = jwtTokenProvider.ValidateToken(token);
+
+            User user = userRepository.findByUserID(userID).orElseThrow(() -> new IllegalArgumentException("사용자를 찾을 수 없습니다."));
+
+            return new LoginResponse(user.GetUserID(), user.GetNickname(), token);
+        }
+        catch (Exception e)
+        {
+            throw new IllegalArgumentException("자동 로그인에 실패했습니다.");
+        }
     }
 
     @Transactional
