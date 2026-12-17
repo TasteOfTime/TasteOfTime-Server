@@ -35,4 +35,9 @@ public class CollectService
     {
         return collectRepository.findByUserID(userID);
     }
+
+    public boolean CheckCollect(String userID, String foodID)
+    {
+        return collectRepository.existsByUserIDAndFoodID(userID, foodID);
+    }
 }

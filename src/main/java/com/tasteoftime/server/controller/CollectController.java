@@ -40,4 +40,11 @@ public class CollectController
 
         return ResponseEntity.ok(collectList);
     }
+
+    @GetMapping("/check")
+    public ResponseEntity<Boolean> CheckCollect(@RequestParam String userID, @RequestParam String foodID)
+    {
+        boolean result = collectService.CheckCollect(userID, foodID);
+        return ResponseEntity.ok(result);
+    }
 }
