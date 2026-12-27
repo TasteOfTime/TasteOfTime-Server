@@ -14,12 +14,14 @@ public class UserService
     private final UserRepository userRepository;
     private final BCryptPasswordEncoder passwordEncoder;
     private final JwtTokenProvider jwtTokenProvider;
+    private final UnlockService unlockService;
 
-    public UserService(UserRepository userRepository, JwtTokenProvider jwtTokenProvider)
+    public UserService(UserRepository userRepository, JwtTokenProvider jwtTokenProvider, UnlockService unlockService)
     {
         this.userRepository = userRepository;
         this.passwordEncoder = new BCryptPasswordEncoder();
         this.jwtTokenProvider = jwtTokenProvider;
+        this.unlockService = unlockService;
     }
 
     public void Register(String userID, String password, String nickname, double latitude, double longitude)
@@ -34,6 +36,8 @@ public class UserService
         User user = new User(userID, encodedPassword, nickname, latitude, longitude);
 
         userRepository.save(user);
+
+        unlockService.UnlockCountry(userID, "Korea_01");
     }
 
     public LoginResponse Login(String userID, String password)

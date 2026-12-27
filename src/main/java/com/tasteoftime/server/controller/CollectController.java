@@ -15,7 +15,7 @@ public class CollectController
 {
     private final CollectService collectService;
 
-    private CollectController(CollectService collectService)
+    public CollectController(CollectService collectService)
     {
         this.collectService = collectService;
     }
@@ -23,7 +23,7 @@ public class CollectController
     @PostMapping
     public ResponseEntity<String> SaveCollect(@RequestBody CollectRequest request)
     {
-        boolean result = collectService.SaveCollect(request.getUserID(), request.getFoodID());
+        boolean result = collectService.SaveCollect(request.getUserID(), request.getFoodID(), request.getNextCountryID());
 
         if (!result)
         {

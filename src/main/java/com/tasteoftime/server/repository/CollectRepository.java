@@ -10,4 +10,6 @@ public interface CollectRepository extends JpaRepository<Collect, String>
     boolean existsByUserIDAndFoodID(String userID, String foodID);
 
     List<Collect> findByUserID(String userID);
+
+    long countByUserID(String userID);
 }

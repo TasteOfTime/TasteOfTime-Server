@@ -11,14 +11,16 @@ import java.util.List;
 public class CollectService
 {
     private final CollectRepository collectRepository;
+    private final UnlockService unlockService;
 
-    public CollectService(CollectRepository collectRepository)
+    public CollectService(CollectRepository collectRepository, UnlockService unlockService)
     {
         this.collectRepository = collectRepository;
+        this.unlockService = unlockService;
     }
 
     @Transactional
-    public boolean SaveCollect(String userID, String foodID)
+    public boolean SaveCollect(String userID, String foodID, String nextCountryID)
     {
         if (collectRepository.existsByUserIDAndFoodID(userID, foodID))
         {
@@ -27,6 +29,13 @@ public class CollectService
 
         Collect collect = new Collect(userID, foodID);
         collectRepository.save(collect);
+
+        long collectCount = collectRepository.countByUserID(userID);
+
+        if (collectCount % 10 == 0 && nextCountryID != null && !nextCountryID.isBlank())
+        {
+            unlockService.UnlockCountry(userID, nextCountryID);
+        }
 
         return true;
     }
