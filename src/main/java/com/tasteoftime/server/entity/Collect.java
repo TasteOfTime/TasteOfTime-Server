@@ -6,6 +6,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
 
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Entity
@@ -22,6 +23,9 @@ public class Collect
     @Column(name = "food_id")
     private String foodID;
 
+    @Column(name = "collect_time")
+    private LocalDateTime collectTime;
+
     protected Collect() {}
 
     public Collect(String userID, String foodID)
@@ -37,6 +41,11 @@ public class Collect
         {
             collectUID = UUID.randomUUID().toString();
         }
+
+        if (collectTime == null)
+        {
+            collectTime = LocalDateTime.now();
+        }
     }
 
     public String getCollectUID()
@@ -44,13 +53,18 @@ public class Collect
         return collectUID;
     }
 
-    private String getUserID()
+    public String getUserID()
     {
         return userID;
     }
 
-    private String getFoodID()
+    public String getFoodID()
     {
         return foodID;
+    }
+
+    public LocalDateTime getCollectTime()
+    {
+        return collectTime;
     }
 }

@@ -12,4 +12,6 @@ public interface CollectRepository extends JpaRepository<Collect, String>
     List<Collect> findByUserID(String userID);
 
     long countByUserID(String userID);
+
+    Collect findFirstByUserIDOrderByCollectTimeDesc(String userID);
 }

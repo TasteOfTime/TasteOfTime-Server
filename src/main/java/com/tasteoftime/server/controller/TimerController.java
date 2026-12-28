@@ -29,4 +29,11 @@ public class TimerController
         Long duration = timerService.GetTodayTotalDuration(userID);
         return ResponseEntity.ok(duration);
     }
+
+    @GetMapping("/cooking/{userID}")
+    public ResponseEntity<Long> GetCookingDuration(@PathVariable String userID)
+    {
+        Long duration = timerService.GetCookingDuration(userID);
+        return ResponseEntity.ok(duration);
+    }
 }
