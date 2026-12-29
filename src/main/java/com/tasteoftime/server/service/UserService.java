@@ -86,4 +86,28 @@ public class UserService
         user.SetLatitude(latitude);
         user.SetLongitude(longitude);
     }
+
+    @Transactional
+    public String GetCookingFood(String userID)
+    {
+        User user = userRepository.findByUserID(userID).orElseThrow(() -> new RuntimeException("유저를 찾을 수 없습니다."));
+
+        return user.GetFoodID();
+    }
+
+    @Transactional
+    public void SaveCookingFood(String userID, String foodID)
+    {
+        User user = userRepository.findByUserID(userID).orElseThrow(() -> new RuntimeException("유저를 찾을 수 없습니다."));
+
+        user.SetFoodID(foodID);
+    }
+
+    @Transactional
+    public void ResetCookingFood(String userID)
+    {
+        User user = userRepository.findByUserID(userID).orElseThrow(() -> new RuntimeException("유저를 찾을 수 없습니다."));
+
+        user.SetFoodID(null);
+    }
 }

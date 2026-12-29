@@ -1,10 +1,6 @@
 package com.tasteoftime.server.controller;
 
-import com.tasteoftime.server.entity.User;
-import com.tasteoftime.server.response.AutoLoginRequest;
-import com.tasteoftime.server.response.LoginRequest;
-import com.tasteoftime.server.response.LoginResponse;
-import com.tasteoftime.server.response.RegisterRequest;
+import com.tasteoftime.server.response.*;
 import com.tasteoftime.server.service.UserService;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -54,6 +50,30 @@ public class UserController
         userService.UpdateLocation(userID, latitude, longitude);
 
         return "위치 수정 성공";
+    }
+
+    @GetMapping("/cooking/{userID}")
+    public ResponseEntity<String> GetCookingFood(@PathVariable String userID)
+    {
+        String foodID = userService.GetCookingFood(userID);
+
+        return ResponseEntity.ok(foodID);
+    }
+
+    @PutMapping("/cooking")
+    public ResponseEntity<String> SaveCookingFood(@RequestBody CookingFoodRequest request)
+    {
+        userService.SaveCookingFood(request.getUserID(), request.getFoodID());
+
+        return ResponseEntity.ok("조리 음식 저장 성공");
+    }
+
+    @DeleteMapping("/cooking/{userID}")
+    public ResponseEntity<String> ResetCookingFood(@PathVariable String userID)
+    {
+        userService.ResetCookingFood(userID);
+
+        return ResponseEntity.ok("조리 음식 초기화 성공");
     }
 
     @ExceptionHandler(IllegalArgumentException.class)

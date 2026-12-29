@@ -22,6 +22,9 @@ public class User
     @Column(name = "longitude")
     private double longitude;
 
+    @Column(name = "cooking_food")
+    private String foodID;
+
     protected User() { }
 
     public User(String userID, String password, String nickname, double latitude, double longitude)
@@ -58,6 +61,11 @@ public class User
         return longitude;
     }
 
+    public String GetFoodID()
+    {
+        return foodID;
+    }
+
     public void SetNickname(String nickname)
     {
         this.nickname = nickname;
@@ -71,5 +79,10 @@ public class User
     public void SetLongitude(double longitude)
     {
         this.longitude = longitude;
+    }
+
+    public void SetFoodID(String foodID)
+    {
+        this.foodID = foodID;
     }
 }
