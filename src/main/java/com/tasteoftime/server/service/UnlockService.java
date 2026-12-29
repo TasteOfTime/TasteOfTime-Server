@@ -30,6 +30,6 @@ public class UnlockService
 
     public List<Unlock> GetUnlockList(String userID)
     {
-        return unlockRepository.findByUserID(userID);
+        return unlockRepository.findByUserIDOrderByUnlockUIDAsc(userID);
     }
 }

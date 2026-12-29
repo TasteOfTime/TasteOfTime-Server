@@ -9,5 +9,5 @@ public interface UnlockRepository extends JpaRepository<Unlock, String>
 {
     boolean existsByUserIDAndCountryID(String userID, String countryID);
 
-    List<Unlock> findByUserID(String userID);
+    List<Unlock> findByUserIDOrderByUnlockUIDAsc(String userID);
 }
