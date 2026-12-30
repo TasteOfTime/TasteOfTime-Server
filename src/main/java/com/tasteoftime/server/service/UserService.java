@@ -87,7 +87,7 @@ public class UserService
         user.SetLongitude(longitude);
     }
 
-    @Transactional
+    @Transactional(readOnly = true)
     public String GetCookingFood(String userID)
     {
         User user = userRepository.findByUserID(userID).orElseThrow(() -> new RuntimeException("유저를 찾을 수 없습니다."));
@@ -109,5 +109,21 @@ public class UserService
         User user = userRepository.findByUserID(userID).orElseThrow(() -> new RuntimeException("유저를 찾을 수 없습니다."));
 
         user.SetFoodID(null);
+    }
+
+    @Transactional(readOnly = true)
+    public String GetProfile(String userID)
+    {
+        User user = userRepository.findByUserID(userID).orElseThrow(() -> new RuntimeException("유저를 찾을 수 없습니다."));
+
+        return user.GetProfile();
+    }
+
+    @Transactional
+    public void UpdateProfile(String userID, String profile)
+    {
+        User user = userRepository.findByUserID(userID).orElseThrow(() -> new RuntimeException("유저를 찾을 수 없습니다."));
+
+        user.SetProfile(profile);
     }
 }

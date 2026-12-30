@@ -76,6 +76,22 @@ public class UserController
         return ResponseEntity.ok("조리 음식 초기화 성공");
     }
 
+    @GetMapping("/profile/{userID}")
+    public ResponseEntity<String> GetProfile(@PathVariable String userID)
+    {
+        String profile = userService.GetProfile(userID);
+
+        return ResponseEntity.ok(profile);
+    }
+
+    @PutMapping("/profile/{userID}")
+    public String UpdateProfile(@PathVariable String userID, @RequestParam String profile)
+    {
+        userService.UpdateProfile(userID, profile);
+
+        return "프로필 수정 성공";
+    }
+
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<String> HandleException(IllegalArgumentException e)
     {

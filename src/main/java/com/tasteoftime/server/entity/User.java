@@ -25,6 +25,9 @@ public class User
     @Column(name = "cooking_food")
     private String foodID;
 
+    @Column(name = "profile")
+    private String profile;
+
     protected User() { }
 
     public User(String userID, String password, String nickname, double latitude, double longitude)
@@ -66,6 +69,11 @@ public class User
         return foodID;
     }
 
+    public String GetProfile()
+    {
+        return profile;
+    }
+
     public void SetNickname(String nickname)
     {
         this.nickname = nickname;
@@ -84,5 +92,10 @@ public class User
     public void SetFoodID(String foodID)
     {
         this.foodID = foodID;
+    }
+
+    public void SetProfile(String profile)
+    {
+        this.profile = profile;
     }
 }
