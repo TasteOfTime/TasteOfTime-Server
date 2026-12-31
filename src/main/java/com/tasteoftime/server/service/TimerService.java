@@ -72,4 +72,19 @@ public class TimerService
                 timerRepository.GetMonthlyDuration(userID, "Break", startDate, endDate)
         );
     }
+
+    public Long GetAttendanceCount(String userID, String period)
+    {
+        if ("all".equals(period))
+        {
+            return timerRepository.GetTotalAttendanceCount(userID);
+        }
+
+        LocalDate month = LocalDate.parse(period + "-01");
+
+        LocalDateTime startDate = month.atStartOfDay();
+        LocalDateTime endDate = month.plusMonths(1).atStartOfDay();
+
+        return timerRepository.GetAttendanceCount(userID, startDate, endDate);
+    }
 }

@@ -4,7 +4,6 @@ import com.tasteoftime.server.entity.Timer;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
-
 import java.time.LocalDateTime;
 
 public interface TimerRepository extends JpaRepository<Timer, Long>
@@ -58,4 +57,24 @@ public interface TimerRepository extends JpaRepository<Timer, Long>
             """)
 
     Long GetTotalDurationByType(@Param("userID") String userID, @Param("type") String type);
+
+    @Query(value = """
+            SELECT COUNT(DISTINCT DATE(t.start))
+            FROM timer t
+            WHERE t.user_id = :userID
+            AND t.start >= :startDate
+            AND t.start < :endDate
+            AND t.type IN ('Study', 'Read', 'Work')
+            """, nativeQuery = true)
+
+    Long GetAttendanceCount(@Param("userID") String userID, @Param("startDate") LocalDateTime startDate, @Param("endDate") LocalDateTime endDate);
+
+    @Query(value = """
+            SELECT COUNT(DISTINCT DATE(t.start))
+            FROM timer t
+            WHERE t.user_id = :userID
+            AND t.type IN ('Study', 'Read', 'Work')
+            """, nativeQuery = true)
+
+    Long GetTotalAttendanceCount(@Param("userID") String userID);
 }

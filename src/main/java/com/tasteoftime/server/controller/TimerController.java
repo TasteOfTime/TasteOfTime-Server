@@ -44,4 +44,11 @@ public class TimerController
         TimerResponse statistics = timerService.GetStatistics(userID, period);
         return ResponseEntity.ok(statistics);
     }
+
+    @GetMapping("/attendance/{userID}")
+    public ResponseEntity<Long> GetAttendanceCount(@PathVariable String userID, @RequestParam String period)
+    {
+        Long count = timerService.GetAttendanceCount(userID, period);
+        return ResponseEntity.ok(count);
+    }
 }
