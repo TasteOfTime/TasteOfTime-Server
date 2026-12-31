@@ -4,6 +4,7 @@ import com.tasteoftime.server.entity.Collect;
 import com.tasteoftime.server.entity.Timer;
 import com.tasteoftime.server.repository.CollectRepository;
 import com.tasteoftime.server.repository.TimerRepository;
+import com.tasteoftime.server.response.TimerResponse;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -45,5 +46,30 @@ public class TimerService
         }
 
         return timerRepository.getTotalDurationAfterCollect(userID, lastCollect.getCollectTime());
+    }
+
+    public TimerResponse GetStatistics(String userID, String period)
+    {
+        if ("all".equals(period))
+        {
+            return new TimerResponse(
+                    timerRepository.GetTotalDurationByType(userID, "Study"),
+                    timerRepository.GetTotalDurationByType(userID, "Read"),
+                    timerRepository.GetTotalDurationByType(userID, "Work"),
+                    timerRepository.GetTotalDurationByType(userID, "Break")
+            );
+        }
+
+        LocalDate month = LocalDate.parse(period + "-01");
+
+        LocalDateTime startDate = month.atStartOfDay();
+        LocalDateTime endDate = month.plusMonths(1).atStartOfDay();
+
+        return new TimerResponse(
+                timerRepository.GetMonthlyDuration(userID, "Study", startDate, endDate),
+                timerRepository.GetMonthlyDuration(userID, "Read", startDate, endDate),
+                timerRepository.GetMonthlyDuration(userID, "Work", startDate, endDate),
+                timerRepository.GetMonthlyDuration(userID, "Break", startDate, endDate)
+        );
     }
 }

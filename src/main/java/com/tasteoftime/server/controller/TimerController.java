@@ -1,6 +1,7 @@
 package com.tasteoftime.server.controller;
 
 import com.tasteoftime.server.response.TimerRequest;
+import com.tasteoftime.server.response.TimerResponse;
 import com.tasteoftime.server.service.TimerService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -35,5 +36,12 @@ public class TimerController
     {
         Long duration = timerService.GetCookingDuration(userID);
         return ResponseEntity.ok(duration);
+    }
+
+    @GetMapping("/statistics/{userID}")
+    public ResponseEntity<TimerResponse> GetStatistics(@PathVariable String userID, @RequestParam String period)
+    {
+        TimerResponse statistics = timerService.GetStatistics(userID, period);
+        return ResponseEntity.ok(statistics);
     }
 }

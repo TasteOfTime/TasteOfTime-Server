@@ -38,4 +38,24 @@ public interface TimerRepository extends JpaRepository<Timer, Long>
             """)
 
     Long getTotalDuration(@Param("userID") String userID);
+
+    @Query("""
+            SELECT COALESCE(SUM(t.duration), 0)
+            FROM Timer t
+            WHERE t.userID = :userID
+            AND t.type = :type
+            AND t.start >= :startDate
+            AND t.start < :endDate
+            """)
+
+    Long GetMonthlyDuration(@Param("userID") String userID, @Param("type") String type, @Param("startDate") LocalDateTime startDate, @Param("endDate") LocalDateTime endDate);
+
+    @Query("""
+            SELECT COALESCE(SUM(t.duration), 0)
+            FROM Timer t
+            WHERE t.userID = :userID
+            AND t.type = :type
+            """)
+
+    Long GetTotalDurationByType(@Param("userID") String userID, @Param("type") String type);
 }
