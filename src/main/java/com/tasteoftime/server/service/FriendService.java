@@ -23,15 +23,6 @@ public class FriendService
         this.userRepository = userRepository;
     }
 
-    @Transactional(readOnly = true)
-    public List<FriendResponse> SearchUser(String nickname)
-    {
-        return userRepository.findByNicknameContaining(nickname)
-                .stream()
-                .map(user -> new FriendResponse(user.GetUserID(), user.GetNickname()))
-                .toList();
-    }
-
     @Transactional
     public boolean SendFriendRequest(String userID, String friendID)
     {
@@ -57,12 +48,14 @@ public class FriendService
     }
 
     @Transactional(readOnly = true)
-    public List<FriendResponse> GetFriendRequestList(String userID)
+    public List<FriendResponse> GetSentFriendRequestList(String userID)
     {
-        return friendRepository.findByFriendIDAndStatus(userID, "PENDING")
+        return friendRepository.findByUserIDAndStatus(userID, "PENDING")
                 .stream()
-                .map(friend -> {User user = userRepository.findByUserID(friend.getUserID()).orElseThrow(() -> new RuntimeException("유저를 찾을 수 없습니다."));
-                    return new FriendResponse(user.GetUserID(), user.GetNickname());
+                .map(friend -> {
+                    User user = userRepository.findByUserID(friend.getFriendID()).orElseThrow(() -> new RuntimeException("유저를 찾을 수 없습니다."));
+
+                    return new FriendResponse(user.GetUserID(), user.GetNickname(), user.GetProfile());
                 })
                 .toList();
     }
@@ -100,17 +93,28 @@ public class FriendService
         {
             User user = userRepository.findByUserID(friend.getFriendID()).orElseThrow(() -> new RuntimeException("유저를 찾을 수 없습니다."));
 
-            result.add(new FriendResponse(user.GetUserID(), user.GetNickname()));
+            result.add(new FriendResponse(user.GetUserID(), user.GetNickname(), user.GetProfile()));
         }
 
         for (Friend friend : receivedFriends)
         {
             User user = userRepository.findByUserID(friend.getUserID()).orElseThrow(() -> new RuntimeException("유저를 찾을 수 없습니다."));
 
-            result.add(new FriendResponse(user.GetUserID(), user.GetNickname()));
+            result.add(new FriendResponse(user.GetUserID(), user.GetNickname(), user.GetProfile()));
         }
 
         return result;
+    }
+
+    @Transactional(readOnly = true)
+    public List<FriendResponse> GetFriendRequestList(String userID)
+    {
+        return friendRepository.findByFriendIDAndStatus(userID, "PENDING").stream()
+                .map(friend -> {
+                    User user = userRepository.findByUserID(friend.getUserID()).orElseThrow(() -> new RuntimeException("유저를 찾을 수 없습니다."));
+
+                    return new FriendResponse(user.GetUserID(), user.GetNickname(), user.GetProfile());
+                }).toList();
     }
 
     @Transactional

@@ -18,14 +18,6 @@ public class FriendController
         this.friendService = friendService;
     }
 
-    @GetMapping("/search")
-    public ResponseEntity<List<FriendResponse>> SearchUser(@RequestParam String nickname)
-    {
-        List<FriendResponse> result = friendService.SearchUser(nickname);
-
-        return ResponseEntity.ok(result);
-    }
-
     @PostMapping("/request")
     public ResponseEntity<String> SendFriendRequest(@RequestParam String userID, @RequestParam String friendID)
     {
@@ -42,9 +34,13 @@ public class FriendController
     @GetMapping("/requests/{userID}")
     public ResponseEntity<List<FriendResponse>> GetFriendRequestList(@PathVariable String userID)
     {
-        List<FriendResponse> result = friendService.GetFriendRequestList(userID);
+        return ResponseEntity.ok(friendService.GetFriendRequestList(userID));
+    }
 
-        return ResponseEntity.ok(result);
+    @GetMapping("/sent-requests/{userID}")
+    public ResponseEntity<List<FriendResponse>> GetSentFriendRequestList(@PathVariable String userID)
+    {
+        return ResponseEntity.ok(friendService.GetSentFriendRequestList(userID));
     }
 
     @PostMapping("/respond")
